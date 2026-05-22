@@ -1,0 +1,271 @@
+/* UCMS — CSS 3D + Bootstrap grid (clicks always work) */
+
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --card-bg: #ffffff;
+  --perspective: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #312e81 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(500px) rotateX(60deg) scale(2);
+  transform-origin: center top;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* All buttons, links, inputs must receive clicks */
+.interactive-layer,
+.btn,
+.nav-link,
+.navbar-brand,
+a.stat-3d,
+.form-control,
+.form-select,
+input,
+select,
+button,
+textarea {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.page-hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  text-shadow:
+    0 1px 0 #6366f1,
+    0 2px 0 #4f46e5,
+    0 4px 0 #3730a3,
+    0 8px 20px rgba(0, 0, 0, 0.4);
+  margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+/* 3D cards — hover only, no transform on form panels */
+.card-3d {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  border: none !important;
+  border-radius: 16px !important;
+  background: var(--card-bg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-3d:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(79, 70, 229, 0.25);
+}
+
+.panel-3d {
+  background: var(--card-bg) !important;
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stat-3d {
+  display: block;
+  text-decoration: none !important;
+  color: #fff !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.stat-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stat-3d:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  color: #fff !important;
+}
+
+.stat-3d .stat-num,
+.stat-3d .stat-text {
+  position: relative;
+  z-index: 1;
+}
+
+.stat-3d .stat-num {
+  display: block;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat-3d .stat-text {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.stat-blue {
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8) !important;
+}
+
+.stat-green {
+  background: linear-gradient(145deg, #10b981, #047857) !important;
+}
+
+.stat-purple {
+  background: linear-gradient(145deg, #8b5cf6, #6d28d9) !important;
+}
+
+.btn-3d {
+  box-shadow: 0 4px 0 var(--primary-dark), 0 6px 14px rgba(79, 70, 229, 0.35);
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px);
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--primary-dark);
+}
+
+.btn-3d-danger {
+  box-shadow: 0 4px 0 #b91c1c, 0 6px 14px rgba(239, 68, 68, 0.35) !important;
+}
+
+.btn-3d-secondary {
+  box-shadow: 0 4px 0 #334155, 0 6px 14px rgba(100, 116, 139, 0.35) !important;
+}
+
+.navbar-3d {
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-3d .navbar-brand {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: #a5b4fc !important;
+  text-decoration: none;
+}
+
+.navbar-3d .navbar-brand:hover {
+  color: #fff !important;
+}
+
+.navbar-3d .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.navbar-3d .nav-link:hover,
+.navbar-3d .nav-link.active {
+  color: #fff !important;
+  background: rgba(99, 102, 241, 0.45);
+}
+
+.table-3d-wrap {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.table-3d-wrap thead {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: #fff;
+}
+
+.empty-msg {
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  padding: 2rem;
+}
+
+.back-link-3d {
+  color: #a5b4fc !important;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.back-link-3d:hover {
+  color: #fff !important;
+}
+
+.list-section-title {
+  color: #fff;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(15, 23, 42, 0.98);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+  }
+}
